@@ -1,19 +1,21 @@
 import math
 
-def validate_amount(amount_str: str) -> float:
+def validate_amount(amount_str: str) -> float | None:
+    """Validate and convert an expense amount"""
+
     try:
         amount = float(amount_str)
 
     except ValueError:
-        return "Error: amount must be a number."
+        return None
     
     if math.isnan(amount):
-        return "Error: amount cannot be nan."
+        return None
     
     if math.isinf(amount):
-        return "Error: amount cannot be inf or -inf."
+        return None 
     
     if amount <= 0:
-        return "Error: amount must be greater than 0."
+        return None
     
     return amount
