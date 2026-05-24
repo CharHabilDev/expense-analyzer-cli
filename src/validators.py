@@ -19,3 +19,14 @@ def validate_amount(amount_str: str) -> float | None:
         return None
     
     return amount
+
+
+def validate_category(category: str) -> str | None:
+    """Validate and clean an expense category"""
+
+    category = category.strip()
+
+    if category:
+        return category.title()
+    
+    return None
