@@ -1,4 +1,4 @@
-from utils import display_menu
+from src.utils import display_menu
 
 
 def get_user_choice() -> str:
