@@ -55,3 +55,41 @@ def test_small_valid_float_amount():
 
 def test_scientific_notation():
     assert validate_amount("1e2") == 100.0
+
+
+
+# ====================
+# VALIDATE CATEGORY
+# ====================
+
+def test_empty_category():
+    assert validate_category("") is None
+
+
+def test_empty_spacing_category():
+    assert validate_category("                                 ") is None
+
+
+def test_trailing_spaces():
+    assert validate_category("transport                ") == "Transport"
+
+
+def test_surrounding_spaces():
+    assert validate_category("   transport   ")  == "Transport"
+
+
+def test_tab_spacing():
+    assert validate_category(" tran\tsport") == "Tran\tSport" # Ce n'est pas la réponse de pytest
+
+
+def test_case_insensitive_category():
+    assert validate_category("TrAnSPORT")  == "Transport"
+
+
+def test_accented_category():
+    assert validate_category("électricité") == "Électricité"
+
+
+def test_multiple_word_category():
+    assert validate_category("video games") == "Video Games"
+
