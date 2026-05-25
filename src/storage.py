@@ -1,0 +1,25 @@
+from pathlib import Path
+import json
+
+
+DEFAULT_DATA = []
+
+
+def ensure_data_file(filepath) -> None:
+    """Ensure the data directory and JSON file exist."""
+
+    path = Path(filepath)
+
+    if not path.parent.exists():
+        path.parent.mkdir(parents = True, exist_ok = True)
+    
+    if not path.exists():
+        try:
+            with path.open("w", encoding="UTF-8") as file:
+                json.dump(DEFAULT_DATA, file, indent=4, ensure_ascii=False)
+
+        except PermissionError:
+            print(f"Permission denied")
+
+        except OSError as error:
+            print(f"System error : {error}")
