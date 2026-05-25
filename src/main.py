@@ -1,13 +1,19 @@
 from src.utils import display_menu
 from src.expenses import prompt_expense
+from src.storage import load_expenses, save_expenses
+
 
 def get_user_choice() -> str:
-    
+    """Prompt and return the user's menu choice."""
+
     return input("Enter your choice: ").strip()
 
 
 def main() -> None:
-    """Prompt and return the user's menu choice."""
+    """Control the main workflow of the application."""
+
+    filepath = "data/expenses.json"
+    expenses = load_expenses(filepath)
    
     while True: 
         display_menu()
@@ -21,10 +27,12 @@ def main() -> None:
                 print("Invalid data.")
             
             else:
-                ...
+                expenses.append(expense)
 
         elif user_choice == "5":
-            print("See you soon")
+            save_expenses(filepath, expenses)
+            print("Expense added successfully.")
+            print("See you soon.")
             break
 
         else:
