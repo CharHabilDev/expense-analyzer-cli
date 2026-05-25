@@ -26,6 +26,8 @@ def ensure_data_file(filepath: str) -> None:
 
 
 def load_expenses(filepath: str) -> list:
+    """Load and return expenses from a JSON file."""
+
     ensure_data_file(filepath)
 
     path = Path(filepath)
@@ -45,3 +47,29 @@ def load_expenses(filepath: str) -> list:
     except OSError as error:
         print(f"System error : {error}.")
         return DEFAULT_DATA.copy()
+    
+
+def save_expenses(filepath: str, data: list) -> None:
+    """Save expenses data to a JSON file."""
+    
+    ensure_data_file(filepath)
+
+    path = Path(filepath)
+
+    try:
+        with path.open("w", encoding='utf-8') as file:
+            json.dump(
+                data,
+                file,
+                indent=4,
+                ensure_ascii=False
+            )
+
+    except TypeError:
+        print("Data not serializable in JSON")
+    
+    except PermissionError:
+        print(f"Permission denied.")
+
+    except OSError as error:
+        print(f"System error : {error}.")
