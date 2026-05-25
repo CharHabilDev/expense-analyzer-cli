@@ -7,7 +7,10 @@ A modular Python CLI application for tracking, validating, storing, and analyzin
 - Expense creation
 - Expense validation
 - Current date generation
-- JSON-ready expense structure
+- JSON file persistence
+- Expense loading and saving
+- Interactive CLI menu
+- Error handling for corrupted JSON files
 - Unit tests with pytest
 - Modular project structure
 
@@ -15,22 +18,32 @@ A modular Python CLI application for tracking, validating, storing, and analyzin
 
 ```text
 expense-analyzer-cli/
-|
+│
 ├── src/
-|  ├── expenses.py
-|  ├── utils.py
-|  └── validators.py
-|  
+│  ├── expenses.py
+│  ├── main.py
+│  ├── storage.py
+│  ├── utils.py
+│  └── validators.py
+│  
 ├── tests/
-|  ├── test_expenses.py
-|  ├── test_utils.py
-|  └── test_validators.py
-|
+│  ├── test_expenses.py
+│  ├── test_utils.py
+│  └── test_validators.py
+│
 ├── data/
+│  └── expenses.json
+│
 ├── .gitignore
 ├── LICENSE
 ├── requirements.txt
 └── README.md
+```
+
+## Running the Application
+
+```bash
+python -m src.main
 ```
 
 ## Running Tests
@@ -45,6 +58,8 @@ pytest
 
 - Python 3
 - Pytest
+- pathlib
+- JSON
 
 ## Current Status
 
@@ -56,10 +71,14 @@ Implemented:
 - expense creation
 - utility helpers
 - unit tests
+- JSON persistence
+- expense loading and saving
+- interactive CLI workflow
+- persistent expense storage
 
 Planned:
 
-- JSON persistence
+- expense display
 - statistics
 - CSV export 
-- interactive CLI menu
+- advanced input handling
