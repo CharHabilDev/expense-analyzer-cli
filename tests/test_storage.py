@@ -2,6 +2,7 @@ import json
 from src.storage import ensure_data_file, load_expenses, save_expenses
 
 
+DEFAULT_DATA = []
 # ===================
 # ENSURE DATA FILE
 # ===================
@@ -16,7 +17,7 @@ def test_ensure_data_file_initializes_json_storage(tmp_path):
     assert filepath.exists()
 
     file_content = json.loads(filepath.read_text(encoding="utf-8"))
-    assert file_content == []
+    assert file_content == DEFAULT_DATA
 
 
 def test_ensure_data_file_folder_exists_but_not_file(tmp_path):
@@ -31,7 +32,7 @@ def test_ensure_data_file_folder_exists_but_not_file(tmp_path):
     assert filepath.exists()
 
     file_content = json.loads(filepath.read_text(encoding="utf-8"))
-    assert file_content == []
+    assert file_content == DEFAULT_DATA
 
 
 def test_ensure_data_file_does_not_overwrite_existing_file(tmp_path):
@@ -39,11 +40,13 @@ def test_ensure_data_file_does_not_overwrite_existing_file(tmp_path):
     filepath = tmp_path / "data" / "expenses.json"
     filepath.parent.mkdir()
 
-    existing_data = {
-        "category": "Transport",
-        "amount": 25.0,
-        "date": "2026-05-26"
-    }
+    existing_data = [
+        {
+            "category": "Transport",
+            "amount": 25.0,
+            "date": "2026-05-26"
+        }
+    ]
 
     filepath.write_text(json.dumps(existing_data), encoding="utf-8")
 
@@ -52,6 +55,7 @@ def test_ensure_data_file_does_not_overwrite_existing_file(tmp_path):
     file_content = json.loads(filepath.read_text(encoding='utf-8'))
 
     assert file_content == existing_data
+    assert file_content != DEFAULT_DATA
 
 
 # ================
@@ -66,7 +70,7 @@ def test_load_expenses_file_does_not_exist(tmp_path):
     result = load_expenses(str(filepath))
 
     assert filepath.exists()
-    assert result == []
+    assert result == DEFAULT_DATA
 
 
 def test_load_expenses_valid_file(tmp_path):
@@ -87,7 +91,7 @@ def test_load_expenses_valid_file(tmp_path):
     result = load_expenses(str(filepath))
 
     assert result == existing_data
-    assert result != []
+    assert result != DEFAULT_DATA
 
 
 def test_load_expenses_corrupted_json(tmp_path):
@@ -99,4 +103,4 @@ def test_load_expenses_corrupted_json(tmp_path):
 
     result = load_expenses(str(filepath))
 
-    assert result == []
+    assert result == DEFAULT_DATA
