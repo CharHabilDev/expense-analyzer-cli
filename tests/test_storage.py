@@ -52,3 +52,51 @@ def test_ensure_data_file_does_not_overwrite_existing_file(tmp_path):
     file_content = json.loads(filepath.read_text(encoding='utf-8'))
 
     assert file_content == existing_data
+
+
+# ================
+# LOAD EXPENSES
+# ================
+
+def test_load_expenses_file_does_not_exist(tmp_path):
+
+    filepath = tmp_path / "data" / "expenses.json"
+    filepath.parent.mkdir()
+
+    result = load_expenses(str(filepath))
+
+    assert filepath.exists()
+    assert result == []
+
+
+def test_load_expenses_valid_file(tmp_path):
+
+    filepath = tmp_path / "data" / "expenses.json"
+    filepath.parent.mkdir()
+
+    existing_data = [
+        {
+            "category": "Transport",
+            "amount": 25.0,
+            "date": "2026-05-26"
+        }
+    ]
+
+    filepath.write_text(json.dumps(existing_data), encoding='utf-8')
+
+    result = load_expenses(str(filepath))
+
+    assert result == existing_data
+    assert result != []
+
+
+def test_load_expenses_corrupted_json(tmp_path):
+
+    filepath = tmp_path / "data" / "expenses.json"
+    filepath.parent.mkdir()
+
+    filepath.write_text("{json_invalid:" , encoding="utf-8")
+
+    result = load_expenses(str(filepath))
+
+    assert result == []
