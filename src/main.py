@@ -1,6 +1,7 @@
 from src.utils import display_menu
 from src.expenses import prompt_expense, display_expenses
 from src.storage import load_expenses, save_expenses
+from src.statistics import display_statistics
 
 
 def get_user_choice() -> str:
@@ -31,6 +32,9 @@ def main() -> None:
 
         elif user_choice == "2":
             display_expenses(expenses)
+
+        elif user_choice == "3":
+            display_statistics(expenses)
 
         elif user_choice == "5":
             save_expenses(filepath, expenses)
