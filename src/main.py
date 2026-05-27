@@ -1,5 +1,5 @@
 from src.utils import display_menu
-from src.expenses import prompt_expense
+from src.expenses import prompt_expense, display_expenses
 from src.storage import load_expenses, save_expenses
 
 
@@ -28,6 +28,9 @@ def main() -> None:
             
             else:
                 expenses.append(expense)
+
+        elif user_choice == "2":
+            display_expenses(expenses)
 
         elif user_choice == "5":
             save_expenses(filepath, expenses)
