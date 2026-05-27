@@ -26,3 +26,12 @@ def get_highest_expense(expenses: list[dict[str, str | float]]) -> str | None:
         return None
     
     return max(expenses, key=lambda x: x['amount'])
+
+
+def get_lowest_expense(expenses: list[dict[str, str |  float]]) -> str | None:
+    """Get the lowest expense."""
+
+    if not expenses:
+        return None
+    
+    return min(expenses, key=lambda x: x['amount'])
