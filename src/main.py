@@ -2,6 +2,7 @@ from src.utils import display_menu
 from src.expenses import prompt_expense, display_expenses
 from src.storage import load_expenses, save_expenses
 from src.statistics import display_statistics
+from src.exporters import export_expenses_to_csv
 
 
 def get_user_choice() -> str:
@@ -15,6 +16,7 @@ def main() -> None:
 
     filepath = "data/expenses.json"
     expenses = load_expenses(filepath)
+    csv_file_path = "data/exports/export.csv"
    
     while True: 
         display_menu()
@@ -35,6 +37,10 @@ def main() -> None:
 
         elif user_choice == "3":
             display_statistics(expenses)
+
+        elif user_choice == "4":
+            export_expenses_to_csv(csv_file_path, expenses)
+            print("Expenses exported successfully.")
 
         elif user_choice == "5":
             save_expenses(filepath, expenses)
