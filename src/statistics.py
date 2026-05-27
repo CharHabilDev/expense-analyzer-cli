@@ -3,7 +3,9 @@ def calculate_total_expenses(expenses: list[dict[str, str | float]]) -> float:
 
     return sum(expense['amount'] for expense in expenses)
 
+
 def calculate_average_expense(expenses: list[dict[str, str | float]]) -> float:
+    """Calculate the total of all expenses."""
 
     count = len(expenses)
 
@@ -15,3 +17,12 @@ def calculate_average_expense(expenses: list[dict[str, str | float]]) -> float:
     average = total / count
 
     return round(average, 2)
+
+
+def get_highest_expense(expenses: list[dict[str, str | float]]) -> str | None:
+    """Get the highest expense"""
+
+    if not expenses:
+        return None
+    
+    return max(expenses, key=lambda x: x['amount'])
