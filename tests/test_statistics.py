@@ -2,7 +2,8 @@ from src.statistics import (
     calculate_total_expenses, 
     calculate_average_expense, 
     get_highest_expense,
-    get_lowest_expense)
+    get_lowest_expense,
+    display_statistics)
 
 
 # =========================
@@ -257,3 +258,45 @@ def test_get_lowest_expense_returns_first_match():
     }
 
     assert get_lowest_expense(expenses) == expected
+
+
+# ===================
+# DISPLAY STATISTICS
+# ===================
+
+def test_display_statistics_with_empty_expenses(capsys):
+    display_statistics([])
+
+    captured = capsys.readouterr()
+
+    assert captured.out == "No expense statistics available.\n"
+    assert captured.err == ""
+
+
+def test_display_statistics_valid_expenses(capsys):
+
+    expenses = [
+        {
+            "category": "Transport",
+            "amount": 25.0,
+            "date": "2026-05-26"
+        },
+        {
+            "category": "Food",
+            "amount": 15.0,
+            "date": "2026-05-27"
+        }
+    ]
+
+    expected = """=== Expense Statistics ===\n
+Total expenses: $40.00\nAverage expense: $20.00\n
+Highest expense:\nTransport - $25.0 - 2026-05-26\n
+Lowest expense:\nFood - $15.0 - 2026-05-27\n
+Total entries: 2\n"""
+
+    display_statistics(expenses)
+
+    captured = capsys.readouterr()
+
+    assert captured.out == expected
+    assert captured.err == ""
