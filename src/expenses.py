@@ -34,3 +34,13 @@ def prompt_expense() -> dict[str, str | float] | None:
 
 
     return create_expense(expense_category, expense_amount)
+
+
+def display_expenses(expenses: list[dict[str, str | float]]) -> None:
+    if not expenses:
+        print("No expenses found.")
+        return
+
+    print("=== Expenses ===")
+    for i, expense in enumerate(expenses, start=1):
+        print(f"{i}. {expense['category']} - ${expense['amount']:.2f} - {expense['date']}") 
