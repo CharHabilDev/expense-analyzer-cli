@@ -104,3 +104,82 @@ def test_load_expenses_corrupted_json(tmp_path):
     result = load_expenses(str(filepath))
 
     assert result == DEFAULT_DATA
+
+
+# ==============
+# SAVE EXPENSES
+# ==============
+
+def test_save_expenses_when_file_does_not_exist(tmp_path):
+
+    filepath = tmp_path / "data" / "expenses.json"
+
+    data = [
+        {
+            "category": "Transport",
+            "amount": 25.0,
+            "date": "2026-05-27"
+        }
+    ]
+
+    save_expenses(str(filepath), data)
+
+    file_content = json.loads(filepath.read_text(encoding = 'utf-8'))
+
+    assert file_content == data
+
+
+def test_save_expenses_overwrites_existing_file(tmp_path):
+
+    filepath = tmp_path / "data" / "expenses.json"
+    filepath.parent.mkdir()
+
+    existing_data = [
+        {
+            "category": "Transport",
+            "amount": 25.0,
+            "date": "2026-05-26"
+        }
+    ]
+
+    filepath.write_text(json.dumps(existing_data), encoding='utf-8') 
+
+    new_data = [
+        {
+            "category": "Transport",
+            "amount": 25.0,
+            "date": "2026-05-26"
+        },
+        {
+            "category": "Food",
+            "amount": 15.0,
+            "date": "2026-05-27"
+        }
+    ]
+
+    save_expenses(str(filepath), new_data)
+
+    file_content = json.loads(filepath.read_text(encoding='utf-8'))
+
+    assert file_content == new_data
+
+
+def test_save_expenses_not_serializable_data(tmp_path):
+
+    filepath = tmp_path / 'data' / 'data.json'
+
+    data = [
+        {
+            "category": "Food",
+            "amount": 15.0,
+            "date": {27, 5, 2026}
+        }
+    ]
+
+    save_expenses(str(filepath), data)
+
+    assert filepath.exists()
+
+    file_content = filepath.read_text(encoding='utf-8')
+
+    assert file_content != str(data)
