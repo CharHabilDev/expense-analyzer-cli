@@ -19,7 +19,7 @@ def calculate_average_expense(expenses: list[dict[str, str | float]]) -> float:
     return round(average, 2)
 
 
-def get_highest_expense(expenses: list[dict[str, str | float]]) -> str | None:
+def get_highest_expense(expenses: list[dict[str, str | float]]) -> dict[str, str | float] | None:
     """Get the highest expense"""
 
     if not expenses:
@@ -28,7 +28,7 @@ def get_highest_expense(expenses: list[dict[str, str | float]]) -> str | None:
     return max(expenses, key=lambda x: x['amount'])
 
 
-def get_lowest_expense(expenses: list[dict[str, str |  float]]) -> str | None:
+def get_lowest_expense(expenses: list[dict[str, str |  float]]) -> dict[str, str | float] | None:
     """Get the lowest expense."""
 
     if not expenses:
