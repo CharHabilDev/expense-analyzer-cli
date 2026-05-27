@@ -17,14 +17,6 @@ def create_expense(category: str, amount: float, expense_date: str | None = None
 def prompt_expense() -> dict[str, str | float] | None:
     """Prompt the user and return a validated expense."""
 
-    expense_amount_str = input("Enter amount: ").strip()
-
-    expense_amount = validate_amount(expense_amount_str)
-
-    if expense_amount is None:
-        return None
-
-
     expense_category = input("Enter category: ")
 
     expense_category = validate_category(expense_category)
@@ -32,6 +24,12 @@ def prompt_expense() -> dict[str, str | float] | None:
     if expense_category is None:
         return None
 
+    expense_amount_str = input("Enter amount: ").strip()
+
+    expense_amount = validate_amount(expense_amount_str)
+
+    if expense_amount is None:
+        return None
 
     return create_expense(expense_category, expense_amount)
 
