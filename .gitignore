@@ -12,3 +12,5 @@ venv/
 
 tmp/
 temp/
+
+data/expenses.json
