@@ -1,4 +1,8 @@
-from src.statistics import calculate_total_expenses, calculate_average_expense, get_highest_expense
+from src.statistics import (
+    calculate_total_expenses, 
+    calculate_average_expense, 
+    get_highest_expense,
+    get_lowest_expense)
 
 
 # =========================
@@ -166,3 +170,90 @@ def test_get_highest_expense_returns_first_match():
 
 
     assert get_highest_expense(expenses) == expected
+
+
+# ====================
+# GET LOWEST EXPENSE
+# ====================
+
+def test_get_lowest_expense_with_empty_expenses():
+    assert get_lowest_expense([]) is None
+
+
+def test_get_lowest_expense_with_one_expense():
+    expenses = [
+        {
+            "category": "Food",
+            "amount": 15.0,
+            "date": "2026-05-27"
+        }
+    ]   
+
+    expected = {
+        "category": "Food",
+        "amount": 15.0,
+        "date": "2026-05-27"
+    }
+
+    assert get_lowest_expense(expenses) == expected
+
+
+def test_get_lowest_expense_with_more_expenses():
+    expenses = [
+        {
+            "category": "Transport",
+            "amount": 25.0,
+            "date": "2026-05-26"            
+        },
+        {
+            "category": "Food",
+            "amount": 15.0,
+            "date": "2026-05-27"
+        },
+        {
+            "category": "Shopping",
+            "amount": 159.0,
+            "date": "2026-05-27"
+        }
+    ] 
+
+    expected = {
+        "category": "Food",
+        "amount": 15.0,
+        "date": "2026-05-27"
+    }
+
+    assert get_lowest_expense(expenses) == expected
+
+
+def test_get_lowest_expense_returns_first_match():
+    expenses = [
+        {
+            "category": "Transport",
+            "amount": 15.0,
+            "date": "2026-05-26"            
+        },
+        {
+            "category": "Party",
+            "amount": 159.0,
+            "date": "2026-05-27"
+        },
+        {
+            "category": "Food",
+            "amount": 15.0,
+            "date": "2026-05-27"
+        },
+        {
+            "category": "Shopping",
+            "amount": 159.0,
+            "date": "2026-05-27"
+        }
+    ] 
+
+    expected = {
+        "category": "Transport",
+        "amount": 15.0,
+        "date": "2026-05-26"
+    }
+
+    assert get_lowest_expense(expenses) == expected
